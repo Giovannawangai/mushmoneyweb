@@ -5,6 +5,10 @@ module.exports = {
   theme: {
   	extend: {
   		opacity: Object.fromEntries(Array.from({ length: 101 }, (_, i) => [i, `${i / 100}`])),
+  		// Secondary labels must stay legible in a WebView: the smallest step is 14px.
+  		fontSize: {
+  			xs: ['0.875rem', { lineHeight: '1.25rem' }],
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

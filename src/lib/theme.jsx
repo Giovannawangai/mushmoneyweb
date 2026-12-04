@@ -19,9 +19,12 @@ export function ThemeProvider({ children }) {
     // Some Android WebViews only ship the legacy listener API.
     if (mq.addEventListener) mq.addEventListener('change', apply);
     else mq.addListener(apply);
+    // Android WebViews can miss the media change while backgrounded.
+    document.addEventListener('visibilitychange', apply);
     return () => {
       if (mq.removeEventListener) mq.removeEventListener('change', apply);
       else mq.removeListener(apply);
+      document.removeEventListener('visibilitychange', apply);
     };
   }, []);
 

@@ -25,7 +25,7 @@ export default function ImportRow({ row, categories, onToggle, onCategory }) {
             onChange={(v) => onCategory(row.key, v)}
             placeholder="Pick a category"
             options={categories.map((c) => ({ value: c.id, label: `${c.emoji} ${c.name}` }))}
-            triggerClassName="h-8 mt-2 text-xs"
+            triggerClassName="h-11 mt-2"
           />
         )}
       </div>

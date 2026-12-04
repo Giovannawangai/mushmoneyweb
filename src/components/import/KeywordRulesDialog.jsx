@@ -49,15 +49,15 @@ export default function KeywordRulesDialog({ open, onOpenChange, categories }) {
         </p>
 
         <div className="space-y-2">
-          <Input placeholder="Keyword (e.g. TARGET)" value={keyword} onChange={(e) => setKeyword(e.target.value)} className="h-10" />
+          <Input placeholder="Keyword (e.g. TARGET)" value={keyword} onChange={(e) => setKeyword(e.target.value)} className="h-11" />
           <BottomSheetSelect
             value={categoryId}
             onChange={setCategoryId}
             placeholder="Category"
             options={categories.map((c) => ({ value: c.id, label: `${c.emoji} ${c.name}` }))}
-            triggerClassName="h-10"
+            triggerClassName="h-11"
           />
-          <Button onClick={add} disabled={busy || !keyword.trim() || !categoryId} className="w-full h-10">
+          <Button onClick={add} disabled={busy || !keyword.trim() || !categoryId} className="w-full h-11">
             Add rule
           </Button>
         </div>
@@ -67,8 +67,8 @@ export default function KeywordRulesDialog({ open, onOpenChange, categories }) {
             <div key={r.id} className="flex items-center gap-2 py-2 text-sm">
               <span className="flex-1 font-medium truncate">{r.keyword}</span>
               <span className="text-muted-foreground text-xs truncate">{catName(r.category_id)}</span>
-              <button onClick={() => remove(r.id)} className="text-red-500 shrink-0">
-                <Trash2 className="h-4 w-4" />
+              <button onClick={() => remove(r.id)} className="text-red-500 shrink-0 h-11 w-11 flex items-center justify-center -mr-2" aria-label={`Delete rule ${r.keyword}`}>
+                <Trash2 className="h-5 w-5" />
               </button>
             </div>
           ))}

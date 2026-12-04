@@ -36,7 +36,7 @@ export default function BookLayout() {
                 onClick={onTabClick(to)}
                 className={cn(
                   'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition',
-                  active ? 'bg-brand text-brand-foreground font-semibold' : 'text-primary-foreground/80 hover:bg-white/10'
+                  active ? 'bg-brand text-brand-foreground font-semibold' : 'text-primary-foreground/80 hover:bg-primary-foreground/10'
                 )}
               >
                 <Icon className="h-5 w-5" strokeWidth={active ? 2.5 : 2} />

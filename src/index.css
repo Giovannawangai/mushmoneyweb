@@ -232,6 +232,28 @@
     --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
     --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
     }
+    /* While the system is dark, the .dark class ThemeProvider sets always wins,
+       whichever data-theme is selected. The tinted :root.dark[data-theme=…]
+       blocks above are more specific and still take precedence. */
+    :root.dark {
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 40% 11%;
+    --popover-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --accent: 217 33% 20%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 210 40% 98%;
+    }
     }
 
     @layer base {
