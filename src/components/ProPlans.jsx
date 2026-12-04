@@ -49,13 +49,13 @@ export default function ProPlans() {
             <div className="flex-1">
               <div className="flex items-center gap-2">
                 <p className="font-medium">{p.name}</p>
-                {p.badge && <span className="text-[10px] rounded-full bg-primary text-primary-foreground px-2 py-0.5">{p.badge}</span>}
+                {p.badge && <span className="text-xs rounded-full bg-primary text-primary-foreground px-2 py-0.5">{p.badge}</span>}
               </div>
               <p className="text-xs text-muted-foreground">{p.note}</p>
             </div>
             <div className="text-right">
               <p className="font-semibold">{p.price}</p>
-              <p className="text-[10px] text-muted-foreground">{p.per}</p>
+              <p className="text-xs text-muted-foreground">{p.per}</p>
             </div>
             {plan === p.id && <Check className="h-5 w-5 text-primary shrink-0" />}
           </button>

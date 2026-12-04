@@ -19,7 +19,7 @@ export default function FormulaBox({ client }) {
       <dl className="divide-y divide-primary-foreground/15">
         {ROWS.map((r) => (
           <div key={r.key} className="py-2">
-            <dt className="text-[10px] uppercase tracking-[0.2em] opacity-60">{r.label}</dt>
+            <dt className="text-xs uppercase tracking-[0.2em] opacity-60">{r.label}</dt>
             <dd className="text-base font-medium mt-0.5">{client[r.key] || <span className="opacity-40">Not set yet</span>}</dd>
           </div>
         ))}

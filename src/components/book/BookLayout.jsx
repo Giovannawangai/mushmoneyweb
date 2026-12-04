@@ -24,7 +24,7 @@ export default function BookLayout() {
       <aside className="hidden lg:flex fixed inset-y-0 left-0 w-64 bg-primary text-primary-foreground border-r-4 border-brand flex-col z-40">
         <div className="px-5 py-6 text-center border-b border-white/10">
           <h1 className="font-display text-3xl tracking-[0.18em] leading-none">{SHOP_NAME}</h1>
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70 mt-1">{SHOP_TAGLINE}</p>
+          <p className="text-xs uppercase tracking-[0.2em] opacity-70 mt-1">{SHOP_TAGLINE}</p>
         </div>
         <nav className="flex-1 px-3 py-4 space-y-1">
           {items.map(({ to, label, icon: Icon }) => {
@@ -51,7 +51,7 @@ export default function BookLayout() {
       <header className="lg:hidden sticky top-0 z-40 bg-primary text-primary-foreground border-b-4 border-brand" style={{ paddingTop: 'env(safe-area-inset-top)' }}>
         <div className="max-w-2xl mx-auto px-5 py-3 text-center">
           <h1 className="font-display text-3xl tracking-[0.18em] leading-none">{SHOP_NAME}</h1>
-          <p className="text-[10px] uppercase tracking-[0.3em] opacity-70 mt-1">{SHOP_TAGLINE}</p>
+          <p className="text-xs uppercase tracking-[0.2em] opacity-70 mt-1">{SHOP_TAGLINE}</p>
         </div>
       </header>
 

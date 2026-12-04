@@ -30,7 +30,7 @@ export default function BottomSheetSelect({ value, onChange, placeholder, option
           <DrawerHeader>
             <DrawerTitle>{placeholder || 'Select'}</DrawerTitle>
           </DrawerHeader>
-          <div className="overflow-y-auto px-2 pb-[env(safe-area-inset-bottom)] pb-6">
+          <div className="overflow-y-auto overscroll-contain px-2 pb-[calc(env(safe-area-inset-bottom)+1.5rem)]">
             {options.map((o) => (
               <button
                 key={o.value}

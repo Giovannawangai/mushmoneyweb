@@ -315,7 +315,7 @@ function CategoryDialog({ category, categories, parentId: initialParentId, onClo
             <button
               type="button"
               onClick={() => setParentId('')}
-              className={`h-9 px-3 rounded-full text-sm border ${!parentId ? 'border-primary bg-muted font-medium' : 'border-border'}`}
+              className={`h-11 px-4 rounded-full text-sm border ${!parentId ? 'border-primary bg-muted font-medium' : 'border-border'}`}
             >
               None
             </button>
@@ -324,7 +324,7 @@ function CategoryDialog({ category, categories, parentId: initialParentId, onClo
                 key={p.id}
                 type="button"
                 onClick={() => setParentId(p.id)}
-                className={`h-9 px-3 rounded-full text-sm border flex items-center gap-1.5 ${parentId === p.id ? 'border-primary bg-muted font-medium' : 'border-border'}`}
+                className={`h-11 px-4 rounded-full text-sm border flex items-center gap-1.5 ${parentId === p.id ? 'border-primary bg-muted font-medium' : 'border-border'}`}
               >
                 <span>{p.emoji}</span>
                 {p.name}

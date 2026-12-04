@@ -25,7 +25,7 @@ export default function StaleList({ clients }) {
                 </div>
                 <div className="text-right shrink-0">
                   <p className="font-display text-2xl leading-none text-brand">{c.days}</p>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">days</p>
+                  <p className="text-xs uppercase tracking-wider text-muted-foreground">days</p>
                 </div>
                 <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
               </Link>

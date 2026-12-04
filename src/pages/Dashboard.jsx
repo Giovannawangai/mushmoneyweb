@@ -59,7 +59,7 @@ export default function Dashboard() {
           <p className="text-sm text-muted-foreground">{new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</p>
           <h1 className="text-xl font-semibold">Mushmoney</h1>
         </div>
-        <button onClick={() => navigate('/settings')} className="h-10 w-10 rounded-full bg-muted flex items-center justify-center">
+        <button onClick={() => navigate('/settings')} className="h-11 w-11 rounded-full bg-muted flex items-center justify-center" aria-label="Settings">
           <SettingsIcon className="h-5 w-5 text-muted-foreground" />
         </button>
       </div>
@@ -81,7 +81,7 @@ export default function Dashboard() {
         </div>
         <button onClick={() => navigate('/add-income')} className="rounded-xl bg-muted px-3 flex flex-col items-center justify-center gap-0.5">
           <Plus className="h-5 w-5" />
-          <span className="text-[10px] text-muted-foreground">Income</span>
+          <span className="text-xs text-muted-foreground">Income</span>
         </button>
       </div>
 

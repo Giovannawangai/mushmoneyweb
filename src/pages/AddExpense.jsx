@@ -1,39 +1,52 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import CategoryPicker from '@/components/CategoryPicker';
 import DateField from '@/components/DateField';
 import { useCategories, useRefresh } from '@/lib/api';
+import { prependToList } from '@/lib/optimistic';
 import { formatCurrencyExact } from '@/lib/money';
 
 export default function AddExpense() {
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const { data: categories = [] } = useCategories();
   const refresh = useRefresh(['expenses']);
   const [amount, setAmount] = useState('');
   const [categoryId, setCategoryId] = useState(null);
   const [note, setNote] = useState('');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const parsedAmount = parseFloat(amount) || 0;
 
-  const save = async () => {
+  const createExpense = useMutation({
+    mutationFn: (payload) => base44.entities.Expense.create(payload),
+    onMutate: async (payload) => {
+      await qc.cancelQueries({ queryKey: ['expenses'] });
+      const prev = qc.getQueriesData({ queryKey: ['expenses'] });
+      const optimistic = { id: `optimistic-${Date.now()}`, created_date: new Date().toISOString(), ...payload };
+      qc.setQueriesData({ queryKey: ['expenses'] }, (old) => prependToList(old, optimistic));
+      return { prev };
+    },
+    onError: (_err, _payload, ctx) => {
+      (ctx?.prev || []).forEach(([key, data]) => qc.setQueryData(key, data));
+      setError('Could not save. Try again.');
+    },
+    onSuccess: () => {
+      refresh();
+      navigate('/');
+    },
+  });
+
+  const save = () => {
     if (!categoryId) { setError('Pick a category'); return; }
     if (parsedAmount <= 0) { setError('Enter an amount'); return; }
     setError('');
-    setSaving(true);
-    try {
-      await base44.entities.Expense.create({ amount: parsedAmount, category_id: categoryId, note: note.trim(), date });
-      refresh();
-      navigate('/');
-    } catch (e) {
-      setError('Could not save. Try again.');
-      setSaving(false);
-    }
+    createExpense.mutate({ amount: parsedAmount, category_id: categoryId, note: note.trim(), date });
   };
 
   return (
@@ -70,8 +83,8 @@ export default function AddExpense() {
 
       {error && <p className="text-sm text-red-500 mb-2 text-center">{error}</p>}
 
-      <Button onClick={save} disabled={saving} className="h-14 text-base w-full mt-2" size="lg">
-        {saving ? 'Saving…' : 'Save expense'}
+      <Button onClick={save} disabled={createExpense.isPending} className="h-14 text-base w-full mt-2" size="lg">
+        {createExpense.isPending ? 'Saving…' : 'Save expense'}
       </Button>
     </div>
   );

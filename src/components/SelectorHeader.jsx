@@ -8,7 +8,7 @@ export default function SelectorHeader({ icon: Icon, title, pills = [], selected
     <div className="bg-[#15171e] rounded-2xl mb-4 overflow-hidden">
       <div className="flex items-center gap-3 p-4">
         {onBack && (
-          <button onClick={onBack} className="h-10 w-10 rounded-lg bg-[#22252d] flex items-center justify-center shrink-0" aria-label="Back">
+          <button onClick={onBack} className="h-11 w-11 rounded-lg bg-[#22252d] flex items-center justify-center shrink-0" aria-label="Back">
             <ChevronLeft className="h-5 w-5 text-white" />
           </button>
         )}
@@ -19,7 +19,7 @@ export default function SelectorHeader({ icon: Icon, title, pills = [], selected
         {action}
         <button
           onClick={() => setOpen((o) => !o)}
-          className="h-9 w-9 flex items-center justify-center rounded-full bg-[#22252d] text-white"
+          className="h-11 w-11 flex items-center justify-center rounded-full bg-[#22252d] text-white"
           aria-label="Toggle filters"
         >
           <ChevronDown className={cn('h-5 w-5 transition-transform', open && 'rotate-180')} />
@@ -32,7 +32,7 @@ export default function SelectorHeader({ icon: Icon, title, pills = [], selected
               key={p.key}
               onClick={() => onSelect?.(p.key)}
               className={cn(
-                'w-full text-left text-sm transition',
+                'w-full min-h-11 flex items-center text-left text-sm transition',
                 selectedKey === p.key ? 'text-white font-medium' : 'text-[#7a7c81] hover:text-white'
               )}
             >

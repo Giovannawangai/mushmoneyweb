@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useRefresh } from '@/lib/api';
+import { prependToList } from '@/lib/optimistic';
 import DateField from '@/components/DateField';
 import { formatCurrencyExact } from '@/lib/money';
 
@@ -11,31 +13,42 @@ const SOURCES = ['Salary', 'Freelance', 'Gift', 'Refund', 'Other'];
 
 export default function AddIncome() {
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const refresh = useRefresh(['incomes']);
   const [amount, setAmount] = useState('');
   const [source, setSource] = useState('Salary');
   const [note, setNote] = useState('');
   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
-  const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   const parsedAmount = parseFloat(amount) || 0;
 
-  const save = async () => {
+  const createIncome = useMutation({
+    mutationFn: (payload) => base44.entities.Income.create(payload),
+    onMutate: async (payload) => {
+      await qc.cancelQueries({ queryKey: ['incomes'] });
+      const prev = qc.getQueriesData({ queryKey: ['incomes'] });
+      const optimistic = { id: `optimistic-${Date.now()}`, created_date: new Date().toISOString(), ...payload };
+      qc.setQueriesData({ queryKey: ['incomes'] }, (old) => prependToList(old, optimistic));
+      return { prev };
+    },
+    onError: (_err, _payload, ctx) => {
+      (ctx?.prev || []).forEach(([key, data]) => qc.setQueryData(key, data));
+      setError('Could not save. Try again.');
+    },
+    onSuccess: () => {
+      refresh();
+      navigate('/');
+    },
+  });
+
+  const save = () => {
     if (parsedAmount <= 0) {
       setError('Enter an amount');
       return;
     }
     setError('');
-    setSaving(true);
-    try {
-      await base44.entities.Income.create({ amount: parsedAmount, source, note: note.trim(), date });
-      refresh();
-      navigate('/');
-    } catch (e) {
-      setError('Could not save. Try again.');
-      setSaving(false);
-    }
+    createIncome.mutate({ amount: parsedAmount, source, note: note.trim(), date });
   };
 
   return (
@@ -83,8 +96,8 @@ export default function AddIncome() {
 
       {error && <p className="text-sm text-red-500 mb-2 text-center">{error}</p>}
 
-      <Button onClick={save} disabled={saving} className="h-14 text-base w-full mt-2" size="lg">
-        {saving ? 'Saving…' : 'Save income'}
+      <Button onClick={save} disabled={createIncome.isPending} className="h-14 text-base w-full mt-2" size="lg">
+        {createIncome.isPending ? 'Saving…' : 'Save income'}
       </Button>
     </div>
   );

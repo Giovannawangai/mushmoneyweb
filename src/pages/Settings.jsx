@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -7,6 +8,7 @@ import { ChevronLeft, Check, Sparkles, FileUp, Trash2, Download } from 'lucide-r
 import { useSettings, useRefresh } from '@/lib/api';
 import { useTheme } from '@/lib/theme';
 import { setCurrency } from '@/lib/money';
+import { useErrorToast } from '@/components/ErrorToast';
 import BottomSheetSelect from '@/components/BottomSheetSelect';
 import ProPlans from '@/components/ProPlans';
 
@@ -60,50 +62,63 @@ const THEMES = [
 
 export default function Settings() {
   const navigate = useNavigate();
+  const qc = useQueryClient();
   const { data: settings } = useSettings();
   const refresh = useRefresh(['settings']);
+  const showError = useErrorToast();
   const { theme, setTheme } = useTheme();
   const [budget, setBudget] = useState(settings ? String(settings.budget) : '6000');
   const [currency, setCurrencyState] = useState(settings?.currency || 'USD');
   const [name, setName] = useState(settings?.display_name || '');
   const [weekStart, setWeekStart] = useState(settings?.week_start || 'sunday');
-  const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
 
   const isPro = settings?.subscription_status === 'active';
   const justPaid = new URLSearchParams(window.location.search).get('payment') === 'success';
 
-  const saveBudget = async () => {
-    setSaving(true);
-    try {
-      if (settings?.id) await base44.entities.Settings.update(settings.id, { budget: Number(budget) || 6000 });
-      refresh();
-    } finally {
-      setSaving(false);
-    }
+  const updateSettings = useMutation({
+    mutationFn: (patch) => base44.entities.Settings.update(settings.id, patch),
+    onMutate: async (patch) => {
+      await qc.cancelQueries({ queryKey: ['settings'] });
+      const prev = qc.getQueryData(['settings']);
+      qc.setQueryData(['settings'], (old) => (old ? { ...old, ...patch } : old));
+      return { prev };
+    },
+    onError: (_err, _patch, ctx) => {
+      qc.setQueryData(['settings'], ctx?.prev);
+      showError('Could not save your changes. Try again.');
+    },
+    onSuccess: () => refresh(),
+  });
+
+  const saveBudget = () => {
+    if (!settings?.id) return;
+    updateSettings.mutate({ budget: Number(budget) || 6000 });
   };
 
-  const changeCurrency = async (code) => {
+  const changeCurrency = (code) => {
     setCurrencyState(code);
     setCurrency(code);
-    if (settings?.id) await base44.entities.Settings.update(settings.id, { currency: code });
-    refresh();
+    if (!settings?.id) return;
+    updateSettings.mutate({ currency: code }, {
+      onError: () => {
+        setCurrencyState(settings.currency || 'USD');
+        setCurrency(settings.currency || 'USD');
+      },
+    });
   };
 
-  const changeWeekStart = async (val) => {
+  const changeWeekStart = (val) => {
     setWeekStart(val);
-    if (settings?.id) await base44.entities.Settings.update(settings.id, { week_start: val });
-    refresh();
+    if (!settings?.id) return;
+    updateSettings.mutate({ week_start: val }, {
+      onError: () => setWeekStart(settings.week_start || 'sunday'),
+    });
   };
 
-  const saveName = async () => {
-    setSaving(true);
-    try {
-      if (settings?.id) await base44.entities.Settings.update(settings.id, { display_name: name.trim() });
-      refresh();
-    } finally {
-      setSaving(false);
-    }
+  const saveName = () => {
+    if (!settings?.id) return;
+    updateSettings.mutate({ display_name: name.trim() });
   };
 
   const exportData = async () => {
@@ -151,7 +166,7 @@ export default function Settings() {
         <h2 className="text-sm font-medium mb-3">Profile name</h2>
         <div className="flex gap-2">
           <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" className="h-12 text-base" />
-          <Button onClick={saveName} disabled={saving} className="h-12 px-6">
+          <Button onClick={saveName} disabled={updateSettings.isPending} className="h-12 px-6">
             Save
           </Button>
         </div>
@@ -191,7 +206,7 @@ export default function Settings() {
         <h2 className="text-sm font-medium mb-3">Monthly budget</h2>
         <div className="flex gap-2">
           <Input type="number" value={budget} onChange={(e) => setBudget(e.target.value)} className="h-12 text-lg" />
-          <Button onClick={saveBudget} disabled={saving} className="h-12 px-6">
+          <Button onClick={saveBudget} disabled={updateSettings.isPending} className="h-12 px-6">
             Save
           </Button>
         </div>

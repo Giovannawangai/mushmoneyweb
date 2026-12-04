@@ -116,12 +116,12 @@ export default function Import() {
   return (
     <div className="px-5 pt-6">
       <div className="flex items-center gap-2 mb-6">
-        <button onClick={() => navigate(-1)} className="h-9 w-9 rounded-full bg-muted flex items-center justify-center">
+        <button onClick={() => navigate(-1)} className="h-11 w-11 rounded-full bg-muted flex items-center justify-center" aria-label="Back">
           <ChevronLeft className="h-5 w-5" />
         </button>
         <h1 className="text-xl font-semibold flex-1">Import CSV</h1>
-        <button onClick={() => setRulesOpen(true)} className="h-9 w-9 rounded-full bg-muted flex items-center justify-center">
-          <SlidersHorizontal className="h-4 w-4" />
+        <button onClick={() => setRulesOpen(true)} className="h-11 w-11 rounded-full bg-muted flex items-center justify-center" aria-label="Category rules">
+          <SlidersHorizontal className="h-5 w-5" />
         </button>
       </div>
 

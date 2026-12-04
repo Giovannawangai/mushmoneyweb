@@ -19,7 +19,7 @@ export default function ColumnMapper({ headers, columns, onChange }) {
             onChange={(v) => onChange({ ...columns, [f.key]: v })}
             placeholder="Choose column"
             options={headers.map((h, i) => ({ value: h, label: h || `Column ${i + 1}` }))}
-            triggerClassName="h-10 flex-1"
+            triggerClassName="h-11 flex-1"
           />
         </div>
       ))}

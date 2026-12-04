@@ -51,7 +51,7 @@ export default function Savings() {
           <h1 className="text-xl font-semibold">Savings goals</h1>
           <p className="text-xs text-muted-foreground">Set aside money for things you want to buy</p>
         </div>
-        <button onClick={() => setAdding(true)} className="h-10 w-10 rounded-full bg-primary text-primary-foreground flex items-center justify-center">
+        <button onClick={() => setAdding(true)} className="h-11 w-11 rounded-full bg-primary text-primary-foreground flex items-center justify-center" aria-label="Add savings goal">
           <Plus className="h-5 w-5" />
         </button>
       </div>

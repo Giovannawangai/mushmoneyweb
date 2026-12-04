@@ -62,7 +62,7 @@ export default function NotesSection({ client }) {
 function Block({ label, text }) {
   return (
     <div>
-      <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
+      <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
       <p className="text-base mt-0.5 whitespace-pre-line">{text || <span className="text-muted-foreground/60">Nothing noted</span>}</p>
     </div>
   );

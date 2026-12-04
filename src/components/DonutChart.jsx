@@ -32,7 +32,7 @@ export default function DonutChart({ data, size = 176, stroke = 24, centerTop, c
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         {centerTop && <span className="text-xl font-bold">{centerTop}</span>}
-        {centerLabel && <span className="text-[10px] text-muted-foreground">{centerLabel}</span>}
+        {centerLabel && <span className="text-xs text-muted-foreground">{centerLabel}</span>}
       </div>
     </div>
   );
